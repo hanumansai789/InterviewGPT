@@ -5,7 +5,7 @@ one at a time — read aloud with **Piper TTS** — type your answers, and get
 an overall score once you're done.
 
 **Stack:** FastAPI (backend) · MongoDB via pymongo (users + final reports) ·
-Groq (`llama-3.3-70b-versatile`, via the OpenAI-compatible client) for
+Groq (`openai/gpt-oss-120b`, via the OpenAI-compatible client) for
 question generation and scoring · Piper TTS for voice · plain HTML/CSS/JS
 frontend, no build step.
 

@@ -33,7 +33,7 @@ def _chat_json(messages: list, temperature: float = 0) -> dict:
     attempt doesn't parse (models occasionally add stray text)."""
     for attempt in range(2):
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             temperature=temperature,
             messages=messages,
         )
@@ -131,7 +131,7 @@ def generate_question(
     seed = random.randint(1, 100000)
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=1.1,
         messages=[
             {
