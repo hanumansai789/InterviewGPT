@@ -82,3 +82,7 @@ InterviewGPT/
 - Answer scoring can hang if the AI response isn't valid JSON, or if the
   Groq request is slow — check the uvicorn terminal for the actual error
   when this happens.
+
+## Screenshot
+
+![InterviewGPT](docs/screenshot.png)
