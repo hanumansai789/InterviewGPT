@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>InterviewGPT</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>InterviewGPT</h1>
+    <nav>
+      <button class="link-btn" data-nav="setup">New interview</button>
+      <button class="link-btn" id="history-nav-btn">Past interviews</button>
+    </nav>
+  </header>
+
+  <!-- ============ SETUP ============ -->
+  <!-- No login. Just pick a topic, difficulty, and how many questions you want. -->
+  <section data-view="setup" class="view view--active">
+    <div class="box">
+      <h2>Start a mock interview</h2>
+
+      <label class="field">
+        <span>Topic</span>
+        <input type="text" id="topic-input" placeholder="e.g. Python basics, SQL joins, HR questions" />
+      </label>
+
+      <label class="field">
+        <span>Difficulty</span>
+        <select id="difficulty-input">
+          <option value="beginner" selected>Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Number of questions</span>
+        <input type="number" id="count-input" value="5" min="1" max="25" />
+      </label>
+
+      <button class="btn" id="start-interview-btn">Start interview</button>
+      <p id="setup-status" class="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ INTERVIEW ============ -->
+  <section data-view="interview" class="view">
+    <div class="box">
+      <div class="row">
+        <span id="question-counter">Question 1 of 5</span>
+        <span id="question-timer">0:00</span>
+        <span id="voice-status-pill">Playing question...</span>
+      </div>
+
+      <p class="question" id="question-text">Loading question...</p>
+
+      <audio id="question-audio" style="display:none"></audio>
+
+      <textarea id="answer-input" rows="6" placeholder="Type your answer here..."></textarea>
+
+      <div class="row">
+        <button class="btn-secondary" id="mic-btn" type="button">Speak answer</button>
+        <span id="mic-status" class="status"></span>
+      </div>
+
+      <p id="answer-feedback" class="status"></p>
+
+      <div class="row">
+        <button class="btn-secondary" id="replay-audio-btn">Replay question</button>
+        <button class="btn-secondary" id="skip-btn">Skip</button>
+        <button class="btn-secondary" id="finish-btn" style="display:none">Finish now</button>
+        <button class="btn" id="submit-answer-btn">Submit answer</button>
+        <button class="btn" id="view-results-btn" style="display:none">View results</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section data-view="report" class="view">
+    <div class="box">
+      <h2>Your report</h2>
+
+      <div class="scores">
+        <div><span id="score-overall">--</span>% overall</div>
+        <div>Technical: <span id="score-technical">--</span>%</div>
+        <div>Communication: <span id="score-communication">--</span>%</div>
+        <div>Confidence: <span id="score-confidence">--</span>%</div>
+      </div>
+
+      <p><strong>Strengths:</strong> <span id="score-strengths">--</span></p>
+      <p><strong>Needs improvement:</strong> <span id="score-improvements">--</span></p>
+
+      <h3>Question by question</h3>
+      <div id="breakdown-list"></div>
+
+      <div class="row">
+        <button class="btn-secondary" id="download-report-btn">Download report</button>
+        <button class="btn" data-nav="setup">Start another interview</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section data-view="history" class="view">
+    <div class="box">
+      <h2>Past interviews</h2>
+      <p id="history-status" class="status"></p>
+      <div id="history-list"></div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
